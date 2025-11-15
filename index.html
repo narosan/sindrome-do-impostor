@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <title>Vídeo Fullscreen com Áreas de Hover</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            background: #000;
+            overflow: hidden
+        }
+
+        video {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            background: #000;
+        }
+
+        /* Áreas invisíveis para hover */
+        #leftZone,
+        #rightZone {
+            position: fixed;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            z-index: 5;
+        }
+
+        #leftZone {
+            left: 0;
+        }
+
+        #rightZone {
+            right: 0;
+        }
+
+        @media (orientation: portrait) {
+            video {
+                transform: rotate(90deg);
+                width: 100vh;
+                /* invertido porque rotacionou */
+                height: 100vw;
+                left: calc(50% - 50vh);
+                top: calc(50% - 50vw);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- Vídeos principais -->
+    <video id="mainVideo" autoplay muted loop playsinline>
+        <source src="principal.mp4" type="video/mp4">
+    </video>
+
+
+    <video id="leftVideo" muted loop playsinline style="display:none;">
+        <source src="esquerda.mp4" type="video/mp4">
+    </video>
+
+
+    <video id="rightVideo" muted loop playsinline style="display:none;">
+        <source src="direita.mp4" type="video/mp4">
+    </video>
+
+
+    <!-- Áreas de detecção de hover -->
+    <div id="leftZone"></div>
+    <div id="rightZone"></div>
+
+
+    <script>
+        const mainVideo = document.getElementById('mainVideo');
+        const leftVideo = document.getElementById('leftVideo');
+        const rightVideo = document.getElementById('rightVideo');
+
+
+        const leftZone = document.getElementById('leftZone');
+        const rightZone = document.getElementById('rightZone');
+
+
+        function showVideo(video) {
+            mainVideo.style.display = 'none';
+            leftVideo.style.display = 'none';
+            rightVideo.style.display = 'none';
+
+
+            video.style.display = 'block';
+            video.play();
+        }
+
+
+        function showMain() {
+            mainVideo.style.display = 'block';
+            leftVideo.style.display = 'none';
+            rightVideo.style.display = 'none';
+            mainVideo.play();
+        }
+
+
+        leftZone.addEventListener('mouseenter', () => showVideo(leftVideo));
+        rightZone.addEventListener('mouseenter', () => showVideo(rightVideo));
+
+
+        leftZone.addEventListener('mouseleave', showMain);
+        rightZone.addEventListener('mouseleave', showMain);
+    </script>
+</body>
+
+</html>
